@@ -1,0 +1,52 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-instafeed}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-instafeed_secret}
+      POSTGRES_DB: ${POSTGRES_DB:-instafeed}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-instafeed}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-instafeed}:${POSTGRES_PASSWORD:-instafeed_secret}@db:5432/${POSTGRES_DB:-instafeed}
+      SECRET_KEY: ${SECRET_KEY:-change-me-in-production-using-openssl-rand-hex-32}
+      FRONTEND_ORIGINS: http://localhost:5173,http://localhost:80,http://localhost
+    volumes:
+      - uploads_data:/app/static/uploads
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_BASE: ${VITE_API_BASE:-http://localhost:8000}
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "5173:80"
+
+volumes:
+  postgres_data:
+  uploads_data:

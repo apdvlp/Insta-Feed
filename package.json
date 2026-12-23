@@ -1,0 +1,23 @@
+{
+  "name": "instafeed-platform",
+  "private": true,
+  "version": "2.0.0",
+  "description": "Two distinct React projects: User Social Feed App (:5173) and Admin Operations Dashboard (:5174) with FastAPI backend (:8000)",
+  "scripts": {
+    "dev:user": "npm --prefix frontend run dev",
+    "dev:admin": "npm --prefix admin run dev",
+    "build:user": "npm --prefix frontend run build",
+    "build:admin": "npm --prefix admin run build",
+    "build": "npm run build:user && npm run build:admin",
+    "start:backend": "python -m uvicorn app.main:app --app-dir backend --reload --port 8000"
+  },
+  "keywords": [
+    "react",
+    "vite",
+    "admin-dashboard",
+    "social-feed",
+    "fastapi"
+  ],
+  "author": "",
+  "license": "ISC"
+}

@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+:root {
+  --bg-page: #fafafa;
+  --bg-surface: #ffffff;
+  --border-subtle: #dbdbdb;
+  --text-main: #262626;
+  --text-muted: #8e8e8e;
+  --text-subtle: #737373;
+  --accent-pink: #e1306c;
+  --accent-purple: #833ab4;
+  --accent-orange: #f77737;
+  --story-gradient: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+}
+
+body {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Minimal sleek scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Story gradient border ring */
+.story-ring {
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  padding: 2.5px;
+}
+
+.story-ring-seen {
+  background: #cbd5e1;
+  padding: 2px;
+}
+
+.insta-gradient-text {
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.insta-gradient-btn {
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  color: #ffffff;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+}
+
+.insta-gradient-btn:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.insta-gradient-btn:active {
+  transform: translateY(0);
+}
+
+/* Hide scrollbar for stories rail */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Heart burst animation on double-tap */
+@keyframes heartBurst {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.3) rotate(-15deg);
+  }
+
+  30% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.25) rotate(0deg);
+  }
+
+  60% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.05) rotate(5deg);
+  }
+
+  85% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(1.15) rotate(0deg);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.4) translateY(-30px);
+  }
+}
+
+.animate-heart-burst {
+  animation: heartBurst 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Floating emoji reactions for stories */
+@keyframes floatReaction {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.6);
+  }
+
+  20% {
+    opacity: 1;
+    transform: translateY(-20px) scale(1.2);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-160px) scale(1.5);
+  }
+}
+
+.animate-float-reaction {
+  animation: floatReaction 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Stories progress bar animation */
+@keyframes storyProgress {
+  0% {
+    width: 0%;
+  }
+
+  100% {
+    width: 100%;
+  }
+}
+
+/* Photo Filter Presets */
+.filter-normal {
+  filter: none;
+}
+
+.filter-clarendon {
+  filter: contrast(1.2) saturate(1.25);
+}
+
+.filter-warm {
+  filter: sepia(0.2) saturate(1.3) contrast(1.05);
+}
+
+.filter-vintage {
+  filter: sepia(0.4) contrast(1.1) brightness(0.95);
+}
+
+.filter-vivid {
+  filter: saturate(1.5) contrast(1.15);
+}
+
+.filter-noir {
+  filter: grayscale(1) contrast(1.3) brightness(0.9);
+}
+
+.filter-fade {
+  filter: contrast(0.9) brightness(1.1) saturate(0.85);
+}
+
+/* Glassmorphism utilities for Admin Console */
+.glass-panel {
+  background: rgba(17, 24, 39, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.glass-card {
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}

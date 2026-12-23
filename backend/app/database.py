@@ -26,6 +26,14 @@ if custom_url:
     except Exception as e:
         print(f"[Database] Could not connect using DATABASE_URL: {e}")
 
+if engine is None and os.getenv("USE_SQLITE", "").lower() in {"1", "true", "yes"}:
+    sqlite_file = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "instafeed.db")
+    print(f"[Database] Using SQLite database ({sqlite_file}).")
+    engine = create_engine(
+        f"sqlite:///{sqlite_file}",
+        connect_args={"check_same_thread": False}
+    )
+
 if engine is None:
     mysql_url = (
         f"mysql+pymysql://{DB_USER}:{quote_plus(DB_PASSWORD)}@{DB_HOST}:{DB_PORT}/{DB_NAME}"

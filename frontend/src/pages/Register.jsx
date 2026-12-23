@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { register, getErrorMessage } from '../api';
+import api from '../api';
 import { useToast } from '../ToastContext';
 import { Lock, User, Mail, Phone, Eye, EyeOff, ArrowRight, Camera } from 'lucide-react';
 
@@ -9,8 +10,23 @@ export default function Register() {
     const [showPassword, setShowPassword] = useState(false);
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
+    const [registrationAllowed, setRegistrationAllowed] = useState(true);
     const navigate = useNavigate();
     const { showToast } = useToast();
+
+    useEffect(() => {
+        let cancelled = false;
+        api.get('/settings/public')
+            .then((res) => {
+                if (!cancelled && res.data && res.data.allow_registration === false) {
+                    setRegistrationAllowed(false);
+                }
+            })
+            .catch(() => null);
+        return () => {
+            cancelled = true;
+        };
+    }, []);
 
     function update(field) {
         return (e) => setForm((f) => ({ ...f, [field]: e.target.value }));
@@ -49,6 +65,12 @@ export default function Register() {
             {/* Register Card */}
             {/* Card */}
             <div className="w-full max-w-[390px] bg-white border border-slate-200/90 rounded-3xl p-7 sm:p-9 shadow-[0_4px_24px_rgba(0,0,0,0.06)]">
+                {!registrationAllowed && (
+                    <div className="mb-5 p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-medium">
+                        New account registration is currently paused by the administrator.
+                    </div>
+                )}
+
                 {error && (
                     <div className="mb-5 p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium flex items-center gap-2">
                         <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0" />

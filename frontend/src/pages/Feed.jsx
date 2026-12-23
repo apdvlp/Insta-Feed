@@ -121,6 +121,11 @@ export default function Feed({ initialTab = 'others' }) {
         };
     }, [updatePermissionStatus]);
 
+    function openComposer() {
+        setError('');
+        setIsComposerOpen(true);
+    }
+
     async function handleCreatePostSubmit(captionText, file) {
         setPosting(true);
         setError('');
@@ -314,7 +319,7 @@ export default function Feed({ initialTab = 'others' }) {
                 <Navbar
                     onTabChange={setTab}
                     currentTab={tab}
-                    onOpenComposer={() => setIsComposerOpen(true)}
+                    onOpenComposer={openComposer}
                 />
             </div>
 
@@ -322,7 +327,7 @@ export default function Feed({ initialTab = 'others' }) {
             <Sidebar
                 tab={tab}
                 onTabChange={setTab}
-                onOpenComposer={() => setIsComposerOpen(true)}
+                onOpenComposer={openComposer}
             />
 
             {/* Interactive Story Viewer Modal */}
@@ -458,7 +463,7 @@ export default function Feed({ initialTab = 'others' }) {
                                 totalLikes={totalLikes}
                                 viewMode={profileViewMode}
                                 onViewModeChange={setProfileViewMode}
-                                onNewPostClick={() => setIsComposerOpen(true)}
+                                onNewPostClick={openComposer}
                             />
                         )}
 
@@ -507,7 +512,7 @@ export default function Feed({ initialTab = 'others' }) {
                                         : 'Be the first creator to share a photograph with the platform.'}
                                 </p>
                                 <button
-                                    onClick={() => setIsComposerOpen(true)}
+                                    onClick={openComposer}
                                     className="insta-gradient-btn px-5 py-2.5 rounded-xl font-bold text-xs shadow-md cursor-pointer"
                                 >
                                     + Create First Post
